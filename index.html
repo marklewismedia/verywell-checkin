@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- saved from url=(0062)file:///Users/marklewis/Downloads/verywell_page_prototype.html -->
+<!-- saved from url=(0068)file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -780,6 +780,211 @@
     .sidebar { display: none; }
     .top-nav-links { display: none; }
   }
+
+  /* ── EMAIL MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 25, 47, 0.55);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .modal {
+    background: var(--vw-white);
+    border-radius: 8px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    overflow: hidden;
+    transform: translateY(16px);
+    transition: transform 0.25s ease;
+  }
+  .modal-overlay.open .modal {
+    transform: translateY(0);
+  }
+  .modal-header {
+    background: var(--vw-nav-bg);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .modal-close {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 2px;
+    transition: color 0.15s;
+  }
+  .modal-close:hover { color: white; }
+  .modal-body { padding: 24px; }
+  .modal-desc {
+    font-size: 14px;
+    color: var(--vw-text-soft);
+    line-height: 1.55;
+    margin-bottom: 20px;
+  }
+  .modal-result-preview {
+    background: var(--vw-bg);
+    border: 1px solid var(--vw-border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--vw-text-soft);
+    line-height: 1.5;
+  }
+  .modal-result-preview strong {
+    display: block;
+    color: var(--vw-text);
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .modal-field { margin-bottom: 16px; }
+  .modal-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--vw-text);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+  .modal-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--vw-border);
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--vw-text);
+    background: var(--vw-white);
+    transition: border-color 0.15s;
+    outline: none;
+  }
+  .modal-input:focus { border-color: var(--vw-blue); }
+  .modal-input.error { border-color: #c62828; }
+  .modal-error {
+    font-size: 12px;
+    color: #c62828;
+    margin-top: 4px;
+    display: none;
+  }
+  .modal-error.visible { display: block; }
+  .modal-checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .modal-checkbox-row input[type="checkbox"] {
+    margin-top: 2px;
+    accent-color: var(--vw-blue);
+    width: 15px; height: 15px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .modal-checkbox-label {
+    font-size: 12px;
+    color: var(--vw-text-muted);
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+  .modal-btn-cancel {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--vw-text-soft);
+    background: none;
+    border: 1.5px solid var(--vw-border);
+    border-radius: 4px;
+    padding: 9px 18px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .modal-btn-cancel:hover { border-color: var(--vw-text-soft); }
+  .modal-btn-send {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+    background: var(--vw-blue);
+    border: none;
+    border-radius: 4px;
+    padding: 9px 22px;
+    cursor: pointer;
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .modal-btn-send:hover { background: var(--vw-blue-dark); }
+
+  /* Success state */
+  .modal-success {
+    text-align: center;
+    padding: 32px 24px;
+  }
+  .modal-success-icon {
+    width: 52px; height: 52px;
+    background: #e8f5e9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin: 0 auto 16px;
+  }
+  .modal-success-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--vw-text);
+    margin-bottom: 8px;
+  }
+  .modal-success-body {
+    font-size: 14px;
+    color: var(--vw-text-soft);
+    line-height: 1.55;
+    margin-bottom: 20px;
+  }
+  .modal-btn-done {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+    background: var(--vw-teal);
+    border: none;
+    border-radius: 4px;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .modal-btn-done:hover { background: #006470; }
 </style>
 </head>
 <body>
@@ -788,12 +993,12 @@
 <nav class="top-bar">
   <div class="logo">verywell<span>health</span></div>
   <ul class="top-nav-links">
-    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Conditions</a></li>
-    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Treatments</a></li>
-    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Wellness</a></li>
-    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Mental Health</a></li>
-    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Nutrition</a></li>
-    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Fitness</a></li>
+    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Conditions</a></li>
+    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Treatments</a></li>
+    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Wellness</a></li>
+    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Mental Health</a></li>
+    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Nutrition</a></li>
+    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Fitness</a></li>
   </ul>
   <div class="top-nav-right">
     <button class="search-btn">🔍 Search</button>
@@ -802,21 +1007,21 @@
 
 <!-- SECONDARY NAV -->
 <div class="sec-nav">
-  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Skin Conditions</a>
-  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#" class="active">Psoriasis</a>
-  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Eczema</a>
-  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Acne</a>
-  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Rosacea</a>
-  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Melanoma</a>
-  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Dermatitis</a>
+  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Skin Conditions</a>
+  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#" class="active">Psoriasis</a>
+  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Eczema</a>
+  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Acne</a>
+  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Rosacea</a>
+  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Melanoma</a>
+  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Dermatitis</a>
 </div>
 
 <!-- BREADCRUMB -->
 <div class="breadcrumb-bar">
   <div class="breadcrumb">
-    <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Home</a><span class="sep">›</span>
-    <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Skin Health</a><span class="sep">›</span>
-    <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Psoriasis</a><span class="sep">›</span>
+    <a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Home</a><span class="sep">›</span>
+    <a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Skin Health</a><span class="sep">›</span>
+    <a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Psoriasis</a><span class="sep">›</span>
     <span>Treatment and Management</span>
   </div>
 </div>
@@ -865,6 +1070,26 @@
 
       <p>Psoriasis affects more than 8 million Americans and can range from mild, localized patches to severe widespread inflammation. While there's no cure, a well-managed treatment plan — tailored to your specific type, severity, and lifestyle — can dramatically reduce symptoms and prevent flare-ups.</p>
 
+      <!-- ══════════════════════════
+           CHECK-IN WIDGET EMBEDDED
+      ══════════════════════════ -->
+      <div class="checkin-widget-wrapper">
+        <div class="checkin-widget-header">
+          <div class="pulse"></div>
+          <div>
+            <div class="checkin-widget-header-text">Psoriasis Symptom Check-In</div>
+            <div class="checkin-widget-header-sub">Verywell Health · Interactive Tool</div>
+          </div>
+        </div>
+        <div class="cw-progress-track"><div class="cw-progress-fill" style="width:25%"></div></div><div class="checkin-body" id="cw-app">
+      <div class="cw-screen">
+        <p class="cw-entry-title">Take a moment to check in with your symptoms.</p>
+        <p class="cw-entry-body">Flare-ups can change quickly. This short, 4-question reflection can help you understand where you are right now — and what to do next. It's not a diagnosis. It's a guided nudge.</p>
+        <button class="cw-btn-start" onclick="cwGo(0)">Start check-in →</button>
+      </div></div>
+      </div>
+      <!-- ══════════════════════════ -->
+
       <h2>Types of Psoriasis Treatment</h2>
       <p>Dermatologists typically approach treatment in tiers based on how much of the body is affected and how much the condition impacts daily life.</p>
 
@@ -908,26 +1133,6 @@
       <h3>Trigger Identification and Avoidance</h3>
       <p>Common psoriasis triggers include stress, infections, certain medications (like lithium and beta-blockers), skin injury, alcohol, and smoking. Keeping a symptom diary can help you identify your personal triggers and make targeted lifestyle adjustments.</p>
 
-      <!-- ══════════════════════════
-           CHECK-IN WIDGET EMBEDDED
-      ══════════════════════════ -->
-      <div class="checkin-widget-wrapper">
-        <div class="checkin-widget-header">
-          <div class="pulse"></div>
-          <div>
-            <div class="checkin-widget-header-text">Psoriasis Symptom Check-In</div>
-            <div class="checkin-widget-header-sub">Verywell Health · Interactive Tool</div>
-          </div>
-        </div>
-        <div class="cw-progress-track"><div class="cw-progress-fill" style="width:25%"></div></div><div class="checkin-body" id="cw-app">
-      <div class="cw-screen">
-        <p class="cw-entry-title">Take a moment to check in with your symptoms.</p>
-        <p class="cw-entry-body">Flare-ups can change quickly. This short, 4-question reflection can help you understand where you are right now — and what to do next. It's not a diagnosis. It's a guided nudge.</p>
-        <button class="cw-btn-start" onclick="cwGo(0)">Start check-in →</button>
-      </div></div>
-      </div>
-      <!-- ══════════════════════════ -->
-
       <h3>Stress Management</h3>
       <p>The connection between stress and psoriasis flares is well-documented. Practices like meditation, regular exercise, and adequate sleep can reduce inflammation-promoting stress hormones. Some patients also benefit from cognitive behavioral therapy (CBT) or support groups.</p>
 
@@ -957,16 +1162,16 @@
       <div class="sidebar-card-header">In This Article</div>
       <div class="sidebar-card-body">
         <ul class="toc-list">
-          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Types of Treatment</a></li>
-          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Topical Treatments</a></li>
-          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Phototherapy</a></li>
-          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Systemic Medications</a></li>
-          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Biologics</a></li>
-          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Managing Flare-Ups</a></li>
-          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Trigger Avoidance</a></li>
-          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Symptom Check-In</a></li>
-          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">When to Call Your Doctor</a></li>
-          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Long-Term Management</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Types of Treatment</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Topical Treatments</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Phototherapy</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Systemic Medications</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Biologics</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Managing Flare-Ups</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Trigger Avoidance</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Symptom Check-In</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">When to Call Your Doctor</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Long-Term Management</a></li>
         </ul>
       </div>
     </div>
@@ -1022,13 +1227,13 @@
   <div class="footer-inner">
     <div class="footer-logo">verywell<span>health</span></div>
     <div class="footer-links">
-      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">About Us</a>
-      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Editorial Process</a>
-      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Medical Review Board</a>
-      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Privacy Policy</a>
-      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Terms of Use</a>
-      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Advertise</a>
-      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Contact</a>
+      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">About Us</a>
+      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Editorial Process</a>
+      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Medical Review Board</a>
+      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Privacy Policy</a>
+      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Terms of Use</a>
+      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Advertise</a>
+      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype%20(1).html#">Contact</a>
     </div>
     <div class="footer-disclaimer">
       Verywell Health's content is for informational and educational purposes only. Our website is not intended to be a substitute for professional medical advice, diagnosis, or treatment.
@@ -1037,6 +1242,42 @@
 </footer>
 
 <div class="toast" id="toast"></div>
+
+<!-- EMAIL MODAL -->
+<div class="modal-overlay" id="email-modal">
+  <div class="modal" id="modal-inner">
+    <div class="modal-header">
+      <div class="modal-title">✉ Email My Results</div>
+      <button class="modal-close" onclick="closeEmailModal()">×</button>
+    </div>
+    <div class="modal-body" id="modal-body">
+      <p class="modal-desc">We'll send a summary of your check-in results and next steps to your inbox.</p>
+      <div class="modal-result-preview" id="modal-preview">
+        <strong id="modal-preview-status"></strong>
+        <span id="modal-preview-body"></span>
+      </div>
+      <div class="modal-field">
+        <label class="modal-label" for="modal-email">Your email address</label>
+        <input class="modal-input" type="email" id="modal-email" placeholder="you@example.com" oninput="clearEmailError()">
+        <div class="modal-error" id="modal-email-error">Please enter a valid email address.</div>
+      </div>
+      <div class="modal-field">
+        <label class="modal-label" for="modal-name">Your name <span style="font-weight:400;color:var(--vw-text-muted)">(optional)</span></label>
+        <input class="modal-input" type="text" id="modal-name" placeholder="e.g. Mark">
+      </div>
+      <div class="modal-checkbox-row">
+        <input type="checkbox" id="modal-reminder" checked="">
+        <label class="modal-checkbox-label" for="modal-reminder">
+          Send me a reminder to check in again in 3 days. I understand this is a demo and no email will actually be sent.
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-btn-cancel" onclick="closeEmailModal()">Cancel</button>
+        <button class="modal-btn-send" onclick="submitEmailModal()">✉ Send results</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- CHECK-IN WIDGET SCRIPT -->
 <script>
@@ -1250,17 +1491,74 @@ function cwSave() {
 function cwEmail() {
   const r = cwGetResult();
   const res = cwResults[r];
-  const sub = encodeURIComponent('My Psoriasis Symptom Check-In Results – Verywell Health');
-  const body = encodeURIComponent(`My result: ${res.badge}\n\n${res.title}\n\n${res.body}\n\nNext steps:\n${res.steps.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n\nFrom: Verywell Health Psoriasis Symptom Check-In`);
-  window.location.href = `mailto:?subject=${sub}&body=${body}`;
-  cwShowToast('Opening your email app…');
+  // Populate preview
+  document.getElementById('modal-preview-status').textContent = res.badge;
+  document.getElementById('modal-preview-body').textContent = res.title + ' ' + res.body;
+  // Show modal
+  document.getElementById('email-modal').classList.add('open');
+  setTimeout(() => document.getElementById('modal-email').focus(), 200);
 }
+
+function closeEmailModal() {
+  document.getElementById('email-modal').classList.remove('open');
+  // Reset form
+  document.getElementById('modal-email').value = '';
+  document.getElementById('modal-email').classList.remove('error');
+  document.getElementById('modal-email-error').classList.remove('visible');
+  document.getElementById('modal-name').value = '';
+  // Restore form view if in success state
+  document.getElementById('modal-body').innerHTML = originalModalBody;
+}
+
+function clearEmailError() {
+  document.getElementById('modal-email').classList.remove('error');
+  document.getElementById('modal-email-error').classList.remove('visible');
+}
+
+function submitEmailModal() {
+  const emailInput = document.getElementById('modal-email');
+  const email = emailInput.value.trim();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    emailInput.classList.add('error');
+    document.getElementById('modal-email-error').classList.add('visible');
+    emailInput.focus();
+    return;
+  }
+  const name = document.getElementById('modal-name').value.trim();
+  const greeting = name ? `Hi ${name},` : 'Hi there,';
+  const r = cwGetResult();
+  const res = cwResults[r];
+
+  // Show success state
+  document.getElementById('modal-body').innerHTML = `
+    <div class="modal-success">
+      <div class="modal-success-icon">✓</div>
+      <div class="modal-success-title">Results sent!</div>
+      <p class="modal-success-body">
+        We've sent your check-in summary to <strong>${email}</strong>.<br>
+        <span style="font-size:12px;color:var(--vw-text-muted);display:block;margin-top:6px">(This is a prototype — no email was actually delivered.)</span>
+      </p>
+      <button class="modal-btn-done" onclick="closeEmailModal()">Done</button>
+    </div>`;
+}
+
+// Close on overlay click
+document.getElementById('email-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeEmailModal();
+});
+
+// Save original modal body HTML for reset
+let originalModalBody;
 
 // Init progress bar HTML
 document.querySelector('.checkin-body').insertAdjacentHTML('beforebegin',
   '<div class="cw-progress-track"><div class="cw-progress-fill" style="width:25%"></div></div>');
 
 cwRender();
+
+// Save modal body for reset after render
+originalModalBody = document.getElementById('modal-body').innerHTML;
 </script>
 
 
