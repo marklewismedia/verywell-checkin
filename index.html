@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///Users/marklewis/Downloads/verywell_page_prototype.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psoriasis Treatment and Management | Verywell Health</title>
+<link href="./index_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --vw-blue: #1a6ea8;
+    --vw-blue-dark: #135286;
+    --vw-blue-light: #e8f2f9;
+    --vw-teal: #007c89;
+    --vw-green: #2e7d32;
+    --vw-text: #1a1a1a;
+    --vw-text-soft: #555;
+    --vw-text-muted: #777;
+    --vw-border: #e0e0e0;
+    --vw-bg: #f7f7f7;
+    --vw-white: #fff;
+    --vw-nav-bg: #1a3a5c;
+    --vw-red: #c0392b;
+    --font-body: 'Source Sans 3', sans-serif;
+    --font-serif: 'Source Serif 4', serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--vw-text);
+    background: var(--vw-bg);
+    line-height: 1.6;
+  }
+
+  a { color: var(--vw-blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── TOP NAV ── */
+  .top-bar {
+    background: var(--vw-nav-bg);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 50px;
+  }
+
+  .logo {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--vw-white);
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: #7ec8e3; }
+
+  .top-nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+  .top-nav-links li a {
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .top-nav-links li a:hover { color: #fff; text-decoration: none; }
+
+  .top-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .search-btn {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── SECONDARY NAV ── */
+  .sec-nav {
+    background: var(--vw-white);
+    border-bottom: 1px solid var(--vw-border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .sec-nav a {
+    display: block;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--vw-text-soft);
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.15s;
+  }
+  .sec-nav a:hover { color: var(--vw-blue); text-decoration: none; }
+  .sec-nav a.active { color: var(--vw-blue); border-bottom-color: var(--vw-blue); }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb-bar {
+    background: var(--vw-white);
+    border-bottom: 1px solid var(--vw-border);
+    padding: 8px 24px;
+  }
+  .breadcrumb {
+    max-width: 1140px;
+    margin: 0 auto;
+    font-size: 12px;
+    color: var(--vw-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .breadcrumb a { color: var(--vw-blue); font-size: 12px; }
+  .breadcrumb .sep { color: var(--vw-border); }
+
+  /* ── LAYOUT ── */
+  .page-wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 24px 24px 48px;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* ── ARTICLE ── */
+  .article-main {}
+
+  .article-category {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--vw-teal);
+    margin-bottom: 8px;
+  }
+
+  .article-title {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--vw-text);
+    margin-bottom: 12px;
+  }
+
+  .article-deck {
+    font-size: 17px;
+    color: var(--vw-text-soft);
+    line-height: 1.55;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .byline-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    border-top: 1px solid var(--vw-border);
+    border-bottom: 1px solid var(--vw-border);
+    margin-bottom: 20px;
+  }
+  .byline-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b8d4e8, #7ec8e3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--vw-nav-bg);
+    flex-shrink: 0;
+  }
+  .byline-info { flex: 1; }
+  .byline-name { font-size: 13px; font-weight: 600; color: var(--vw-blue); }
+  .byline-cred { font-size: 12px; color: var(--vw-text-muted); }
+  .byline-date { font-size: 12px; color: var(--vw-text-muted); white-space: nowrap; }
+  .reviewed-badge {
+    font-size: 11px;
+    background: var(--vw-blue-light);
+    color: var(--vw-blue-dark);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* Hero image */
+  .hero-img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #dce8f0 0%, #c5d9e8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--vw-text-muted);
+    font-size: 13px;
+  }
+  .hero-img-placeholder {
+    width: 100%;
+    height: 260px;
+    background: linear-gradient(135deg, #dce8f0 0%, #c5d9e8 100%);
+    border-radius: 6px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--vw-text-muted);
+    font-size: 13px;
+  }
+  .hero-img-placeholder svg { opacity: 0.4; }
+
+  /* Key facts box */
+  .key-facts {
+    background: var(--vw-blue-light);
+    border-left: 4px solid var(--vw-blue);
+    border-radius: 0 6px 6px 0;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .key-facts-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vw-blue-dark);
+    margin-bottom: 10px;
+  }
+  .key-facts ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .key-facts ul li {
+    font-size: 14px;
+    color: var(--vw-text);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.45;
+  }
+  .key-facts ul li::before {
+    content: '•';
+    position: absolute;
+    left: 4px;
+    color: var(--vw-blue);
+    font-weight: 700;
+  }
+
+  /* Article body */
+  .article-body h2 {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--vw-text);
+    margin: 32px 0 10px;
+    line-height: 1.25;
+  }
+  .article-body h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--vw-text);
+    margin: 20px 0 8px;
+  }
+  .article-body p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--vw-text);
+    margin-bottom: 16px;
+  }
+  .article-body ul, .article-body ol {
+    padding-left: 22px;
+    margin-bottom: 16px;
+  }
+  .article-body li {
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 6px;
+    color: var(--vw-text);
+  }
+  .article-body a { color: var(--vw-blue); }
+
+  /* Inline callout */
+  .inline-callout {
+    background: #fffbf0;
+    border: 1px solid #f0e0a0;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #5a4a00;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .inline-callout .icon { font-size: 18px; flex-shrink: 0; }
+
+  /* ══════════════════════════════
+     CHECK-IN WIDGET (EMBEDDED)
+  ══════════════════════════════ */
+  .checkin-widget-wrapper {
+    margin: 36px 0;
+    border: 1px solid var(--vw-border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  .checkin-widget-header {
+    background: var(--vw-nav-bg);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .checkin-widget-header .pulse {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #7ec8e3;
+    animation: pulse 2s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
+  }
+  .checkin-widget-header-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--vw-white);
+    letter-spacing: 0.01em;
+  }
+  .checkin-widget-header-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 1px;
+  }
+
+  .checkin-body {
+    background: var(--vw-white);
+    padding: 28px 28px 24px;
+  }
+
+  /* Progress */
+  .cw-progress-track {
+    height: 4px;
+    background: #eee;
+    border-radius: 999px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    display: none;
+  }
+  .cw-progress-track.visible { display: block; }
+  .cw-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--vw-blue), var(--vw-teal));
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  /* Entry state */
+  .cw-entry-title {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--vw-text);
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .cw-entry-body {
+    font-size: 14px;
+    color: var(--vw-text-soft);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .cw-step-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vw-teal);
+    margin-bottom: 8px;
+  }
+  .cw-question {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--vw-text);
+    line-height: 1.3;
+    margin-bottom: 5px;
+  }
+  .cw-question-sub {
+    font-size: 13px;
+    color: var(--vw-text-muted);
+    margin-bottom: 18px;
+  }
+
+  /* Options */
+  .cw-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .cw-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid var(--vw-border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--vw-text);
+    background: var(--vw-white);
+    text-align: left;
+    width: 100%;
+    transition: all 0.15s;
+  }
+  .cw-option:hover {
+    border-color: var(--vw-blue);
+    background: var(--vw-blue-light);
+  }
+  .cw-option.selected {
+    border-color: var(--vw-blue);
+    background: var(--vw-blue-light);
+    color: var(--vw-blue-dark);
+    font-weight: 500;
+  }
+  .cw-option .cw-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid var(--vw-border);
+    background: var(--vw-white);
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.15s;
+  }
+  .cw-option.selected .cw-dot {
+    background: var(--vw-blue);
+    border-color: var(--vw-blue);
+  }
+  .cw-option.selected .cw-dot::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    background: white;
+    border-radius: 50%;
+  }
+  .cw-option.multi .cw-dot { border-radius: 3px; }
+  .cw-option.multi.selected .cw-dot::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: none;
+    border-radius: 0;
+  }
+  .cw-option-desc {
+    font-size: 12px;
+    color: var(--vw-text-muted);
+    display: block;
+    margin-top: 1px;
+    font-weight: 400;
+  }
+  .cw-option.selected .cw-option-desc { color: var(--vw-blue); }
+
+  /* Nav row */
+  .cw-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cw-btn-back {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--vw-text-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px 0;
+    transition: color 0.15s;
+  }
+  .cw-btn-back:hover { color: var(--vw-text); }
+  .cw-btn-back:disabled { opacity: 0; pointer-events: none; }
+  .cw-btn-next {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    background: var(--vw-blue);
+    border: none;
+    border-radius: 4px;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .cw-btn-next:hover:not(:disabled) { background: var(--vw-blue-dark); }
+  .cw-btn-next:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .cw-btn-start {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    background: var(--vw-blue);
+    border: none;
+    border-radius: 4px;
+    padding: 11px 26px;
+    cursor: pointer;
+    transition: background 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cw-btn-start:hover { background: var(--vw-blue-dark); }
+
+  /* Result */
+  .cw-result-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+  }
+  .cw-result-badge.on-track { background: #e8f5e9; color: #2e7d32; }
+  .cw-result-badge.needs-adjustment { background: #fff3e0; color: #e65100; }
+  .cw-result-badge.escalating { background: #fdecea; color: #c62828; }
+  .cw-result-badge.unclear { background: #f3f4f6; color: #555; }
+
+  .cw-result-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.25;
+    color: var(--vw-text);
+  }
+  .cw-result-body {
+    font-size: 14px;
+    color: var(--vw-text-soft);
+    line-height: 1.65;
+    margin-bottom: 18px;
+  }
+  .cw-steps-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vw-text-muted);
+    margin-bottom: 10px;
+  }
+  .cw-steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .cw-steps li {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--vw-text);
+    line-height: 1.5;
+    align-items: flex-start;
+  }
+  .cw-steps li::before {
+    content: '→';
+    color: var(--vw-blue);
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-weight: 700;
+  }
+  .cw-result-divider { height: 1px; background: var(--vw-border); margin-bottom: 16px; }
+  .cw-result-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .cw-btn-sm {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--vw-blue);
+    background: var(--vw-blue-light);
+    border: 1px solid #c5dff0;
+    border-radius: 4px;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .cw-btn-sm:hover { background: #d5eaf8; }
+  .cw-btn-restart {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    background: var(--vw-teal);
+    border: none;
+    border-radius: 4px;
+    padding: 7px 16px;
+    cursor: pointer;
+    margin-left: auto;
+    transition: background 0.15s;
+  }
+  .cw-btn-restart:hover { background: #006470; }
+
+  .cw-screen { animation: cwFade 0.28s ease both; }
+  @keyframes cwFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+  .sidebar-card {
+    background: var(--vw-white);
+    border: 1px solid var(--vw-border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .sidebar-card-header {
+    background: var(--vw-nav-bg);
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vw-white);
+  }
+  .sidebar-card-body { padding: 16px; }
+
+  .toc-list { list-style: none; }
+  .toc-list li a {
+    display: block;
+    font-size: 13px;
+    color: var(--vw-blue);
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f0;
+    line-height: 1.4;
+  }
+  .toc-list li:last-child a { border-bottom: none; }
+  .toc-list li a:hover { text-decoration: underline; }
+
+  .related-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .related-list li { display: flex; gap: 10px; }
+  .related-thumb {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, #dce8f0, #c5d9e8);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  .related-title {
+    font-size: 13px;
+    color: var(--vw-blue);
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .related-title:hover { text-decoration: underline; cursor: pointer; }
+
+  .expert-card { text-align: center; padding: 20px 16px; }
+  .expert-avatar {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b8d4e8, #7ec8e3);
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--vw-nav-bg);
+  }
+  .expert-name { font-size: 14px; font-weight: 600; color: var(--vw-text); margin-bottom: 2px; }
+  .expert-title { font-size: 12px; color: var(--vw-text-muted); line-height: 1.4; margin-bottom: 10px; }
+  .expert-badge {
+    display: inline-block;
+    font-size: 11px;
+    background: var(--vw-blue-light);
+    color: var(--vw-blue-dark);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    background: var(--vw-nav-bg);
+    color: rgba(255,255,255,0.7);
+    padding: 32px 24px;
+    margin-top: 40px;
+    font-size: 12px;
+  }
+  .footer-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-logo {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+  }
+  .footer-logo span { color: #7ec8e3; }
+  .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.6); font-size: 12px; }
+  .footer-links a:hover { color: white; text-decoration: none; }
+  .footer-disclaimer { font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.6; max-width: 700px; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(70px);
+    background: var(--vw-nav-bg);
+    color: white;
+    font-family: var(--font-body);
+    font-size: 13px;
+    padding: 10px 20px;
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+    z-index: 999;
+    white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 860px) {
+    .page-wrap { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .top-nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="top-bar">
+  <div class="logo">verywell<span>health</span></div>
+  <ul class="top-nav-links">
+    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Conditions</a></li>
+    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Treatments</a></li>
+    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Wellness</a></li>
+    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Mental Health</a></li>
+    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Nutrition</a></li>
+    <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Fitness</a></li>
+  </ul>
+  <div class="top-nav-right">
+    <button class="search-btn">🔍 Search</button>
+  </div>
+</nav>
+
+<!-- SECONDARY NAV -->
+<div class="sec-nav">
+  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Skin Conditions</a>
+  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#" class="active">Psoriasis</a>
+  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Eczema</a>
+  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Acne</a>
+  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Rosacea</a>
+  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Melanoma</a>
+  <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Dermatitis</a>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb-bar">
+  <div class="breadcrumb">
+    <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Home</a><span class="sep">›</span>
+    <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Skin Health</a><span class="sep">›</span>
+    <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Psoriasis</a><span class="sep">›</span>
+    <span>Treatment and Management</span>
+  </div>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="page-wrap">
+
+  <!-- MAIN ARTICLE -->
+  <main class="article-main">
+
+    <p class="article-category">Psoriasis</p>
+    <h1 class="article-title">Psoriasis Treatment and Management</h1>
+    <p class="article-deck">Managing psoriasis requires a personalized, long-term approach that combines medical treatment, lifestyle adjustments, and regular self-monitoring.</p>
+
+    <div class="byline-row">
+      <div class="byline-avatar">SE</div>
+      <div class="byline-info">
+        <div class="byline-name">Sarah Evans, MD</div>
+        <div class="byline-cred">Board-Certified Dermatologist</div>
+      </div>
+      <div class="byline-date">Updated March 18, 2026</div>
+      <div class="reviewed-badge">✓ Medically Reviewed</div>
+    </div>
+
+    <!-- Hero image placeholder -->
+    <div class="hero-img-placeholder">
+      <svg width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="#aaa" stroke-width="1.5">
+        <rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path>
+      </svg>
+      <span>Hero image: Close-up of moisturized skin</span>
+    </div>
+
+    <!-- Key facts -->
+    <div class="key-facts">
+      <div class="key-facts-title">Key Takeaways</div>
+      <ul>
+        <li>Psoriasis is a chronic autoimmune condition with no cure, but symptoms can be well-managed.</li>
+        <li>Treatment ranges from topical creams to biologics, depending on severity.</li>
+        <li>Identifying and avoiding personal triggers is one of the most effective self-management strategies.</li>
+        <li>Regular check-ins with your care team help keep your treatment plan on track.</li>
+      </ul>
+    </div>
+
+    <!-- Article content -->
+    <div class="article-body">
+
+      <p>Psoriasis affects more than 8 million Americans and can range from mild, localized patches to severe widespread inflammation. While there's no cure, a well-managed treatment plan — tailored to your specific type, severity, and lifestyle — can dramatically reduce symptoms and prevent flare-ups.</p>
+
+      <h2>Types of Psoriasis Treatment</h2>
+      <p>Dermatologists typically approach treatment in tiers based on how much of the body is affected and how much the condition impacts daily life.</p>
+
+      <h3>Topical Treatments</h3>
+      <p>For mild to moderate psoriasis, topical treatments are usually the first line of defense. These are applied directly to the skin and include:</p>
+      <ul>
+        <li><strong>Corticosteroids</strong> — the most commonly prescribed, reduce inflammation and slow skin cell turnover</li>
+        <li><strong>Vitamin D analogues</strong> — such as calcipotriene, slow skin cell growth</li>
+        <li><strong>Retinoids</strong> — derived from vitamin A, help normalize skin cell activity</li>
+        <li><strong>Calcineurin inhibitors</strong> — often used for sensitive areas like the face and skin folds</li>
+        <li><strong>Coal tar</strong> — a traditional treatment that reduces scaling, itching, and inflammation</li>
+      </ul>
+
+      <h3>Phototherapy</h3>
+      <p>Light therapy, or phototherapy, exposes the skin to ultraviolet light under medical supervision. It's most effective for moderate psoriasis that hasn't responded adequately to topicals. Options include narrowband UVB therapy, PUVA, and excimer laser.</p>
+
+      <div class="inline-callout">
+        <span class="icon">💡</span>
+        <div><strong>Clinical note:</strong> Phototherapy is typically administered 2–3 times per week over several weeks. Results are gradual — most patients see meaningful improvement after 15–25 sessions.</div>
+      </div>
+
+      <h3>Systemic Medications</h3>
+      <p>For moderate to severe psoriasis, systemic treatments work throughout the body. Traditional options include methotrexate, cyclosporine, and acitretin. These are typically reserved for patients who haven't responded to other therapies due to their potential side effects and monitoring requirements.</p>
+
+      <h2>Biologics: A New Standard of Care</h2>
+      <p>Biologic therapies have transformed psoriasis treatment over the past two decades. These injectable or infused medications target specific parts of the immune system responsible for inflammation. Common classes include:</p>
+      <ul>
+        <li><strong>TNF-alpha inhibitors</strong> (e.g., etanercept, adalimumab)</li>
+        <li><strong>IL-17 inhibitors</strong> (e.g., secukinumab, ixekizumab) — among the most effective for skin clearance</li>
+        <li><strong>IL-23 inhibitors</strong> (e.g., guselkumab, risankizumab) — newer, with durable responses</li>
+        <li><strong>IL-12/23 inhibitors</strong> (e.g., ustekinumab)</li>
+      </ul>
+      <p>Many patients achieve near-complete or complete skin clearance with biologics. Talk to your dermatologist about whether you're a candidate.</p>
+
+      <h2>Managing Flare-Ups at Home</h2>
+      <p>Medical treatment is only part of the equation. Daily self-care plays a significant role in reducing frequency and severity of flare-ups.</p>
+
+      <h3>Moisturizing</h3>
+      <p>Keeping skin hydrated reduces scaling, itchiness, and the risk of cracking. Apply thick creams or ointments — not lotions — immediately after bathing while skin is still slightly damp. Fragrance-free formulas are generally best tolerated.</p>
+
+      <h3>Trigger Identification and Avoidance</h3>
+      <p>Common psoriasis triggers include stress, infections, certain medications (like lithium and beta-blockers), skin injury, alcohol, and smoking. Keeping a symptom diary can help you identify your personal triggers and make targeted lifestyle adjustments.</p>
+
+      <!-- ══════════════════════════
+           CHECK-IN WIDGET EMBEDDED
+      ══════════════════════════ -->
+      <div class="checkin-widget-wrapper">
+        <div class="checkin-widget-header">
+          <div class="pulse"></div>
+          <div>
+            <div class="checkin-widget-header-text">Psoriasis Symptom Check-In</div>
+            <div class="checkin-widget-header-sub">Verywell Health · Interactive Tool</div>
+          </div>
+        </div>
+        <div class="cw-progress-track"><div class="cw-progress-fill" style="width:25%"></div></div><div class="checkin-body" id="cw-app">
+      <div class="cw-screen">
+        <p class="cw-entry-title">Take a moment to check in with your symptoms.</p>
+        <p class="cw-entry-body">Flare-ups can change quickly. This short, 4-question reflection can help you understand where you are right now — and what to do next. It's not a diagnosis. It's a guided nudge.</p>
+        <button class="cw-btn-start" onclick="cwGo(0)">Start check-in →</button>
+      </div></div>
+      </div>
+      <!-- ══════════════════════════ -->
+
+      <h3>Stress Management</h3>
+      <p>The connection between stress and psoriasis flares is well-documented. Practices like meditation, regular exercise, and adequate sleep can reduce inflammation-promoting stress hormones. Some patients also benefit from cognitive behavioral therapy (CBT) or support groups.</p>
+
+      <h2>When to Contact Your Doctor</h2>
+      <p>While most flares can be managed at home, certain situations warrant prompt medical attention:</p>
+      <ul>
+        <li>Severe flare covering large areas of the body</li>
+        <li>Signs of psoriatic arthritis — joint pain, stiffness, or swelling</li>
+        <li>Pustular or erythrodermic psoriasis (rare but serious forms)</li>
+        <li>Symptoms that aren't responding to your current treatment plan</li>
+        <li>New or unusual symptoms after starting a biologic</li>
+      </ul>
+
+      <h2>Building a Long-Term Management Plan</h2>
+      <p>Living well with psoriasis is a long game. Work with your dermatologist to create a written treatment plan that includes your current medications, what to do during a flare, and how frequently to schedule follow-up appointments. Regular check-ins — even when your skin is clear — help catch changes early and adjust your plan before things escalate.</p>
+
+      <p>Self-monitoring tools, like the check-in above, can help you track patterns between appointments and give your care team useful data. Think of it as the space between visits doing some of the work for you.</p>
+
+    </div><!-- /.article-body -->
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-header">In This Article</div>
+      <div class="sidebar-card-body">
+        <ul class="toc-list">
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Types of Treatment</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Topical Treatments</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Phototherapy</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Systemic Medications</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Biologics</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Managing Flare-Ups</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Trigger Avoidance</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Symptom Check-In</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">When to Call Your Doctor</a></li>
+          <li><a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Long-Term Management</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-header">Reviewed By</div>
+      <div class="expert-card">
+        <div class="expert-avatar">RK</div>
+        <div class="expert-name">Dr. Rachel Kim, MD</div>
+        <div class="expert-title">Dermatologist &amp; Psoriasis Specialist<br>NYU Langone Health</div>
+        <div class="expert-badge">Board Certified</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-header">Related Articles</div>
+      <div class="sidebar-card-body">
+        <ul class="related-list">
+          <li>
+            <div class="related-thumb">🧴</div>
+            <div><div class="related-title">Best Moisturizers for Psoriasis-Prone Skin</div></div>
+          </li>
+          <li>
+            <div class="related-thumb">💊</div>
+            <div><div class="related-title">How Biologics Work: A Patient Guide</div></div>
+          </li>
+          <li>
+            <div class="related-thumb">🍎</div>
+            <div><div class="related-title">Anti-Inflammatory Diet and Psoriasis</div></div>
+          </li>
+          <li>
+            <div class="related-thumb">🧘</div>
+            <div><div class="related-title">Stress and Skin Flares: What the Research Says</div></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-body" style="background:#fef8f0; border-radius:6px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b07030;margin-bottom:8px;">Find a Dermatologist</div>
+        <p style="font-size:13px;color:#555;line-height:1.5;margin-bottom:12px;">Connect with a board-certified dermatologist near you who specializes in psoriasis.</p>
+        <button style="width:100%;background:#1a6ea8;color:white;border:none;border-radius:4px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-body)">Find a Doctor →</button>
+      </div>
+    </div>
+
+  </aside>
+
+</div><!-- /.page-wrap -->
+
+<!-- FOOTER -->
+<footer class="page-footer">
+  <div class="footer-inner">
+    <div class="footer-logo">verywell<span>health</span></div>
+    <div class="footer-links">
+      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">About Us</a>
+      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Editorial Process</a>
+      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Medical Review Board</a>
+      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Privacy Policy</a>
+      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Terms of Use</a>
+      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Advertise</a>
+      <a href="file:///Users/marklewis/Downloads/verywell_page_prototype.html#">Contact</a>
+    </div>
+    <div class="footer-disclaimer">
+      Verywell Health's content is for informational and educational purposes only. Our website is not intended to be a substitute for professional medical advice, diagnosis, or treatment.
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- CHECK-IN WIDGET SCRIPT -->
+<script>
+const cwState = {
+  screen: 'entry',
+  answers: { severity: null, trend: null, behaviors: [], awareness: null }
+};
+
+const cwQuestions = [
+  {
+    key: 'severity', step: 1, label: 'Question 1 of 4',
+    heading: 'How are your symptoms feeling right now?',
+    sub: 'Think about the past 24 hours.',
+    type: 'single',
+    options: [
+      { value: 'mild', label: 'Mild', desc: 'Manageable, not too disruptive' },
+      { value: 'moderate', label: 'Moderate', desc: 'Noticeable, affecting daily life' },
+      { value: 'severe', label: 'Severe', desc: 'Intense or hard to manage' }
+    ]
+  },
+  {
+    key: 'trend', step: 2, label: 'Question 2 of 4',
+    heading: 'Over the past few days, things are…',
+    sub: 'Compare to how you felt a few days ago.',
+    type: 'single',
+    options: [
+      { value: 'better', label: 'Better', desc: 'Improving noticeably' },
+      { value: 'same', label: 'About the same', desc: 'Holding steady' },
+      { value: 'worse', label: 'Worse', desc: 'Getting harder to manage' }
+    ]
+  },
+  {
+    key: 'behaviors', step: 3, label: 'Question 3 of 4',
+    heading: 'Which of these feel true right now?',
+    sub: 'Select all that apply.',
+    type: 'multi',
+    options: [
+      { value: 'moisturizing', label: 'Moisturizing regularly' },
+      { value: 'avoiding_triggers', label: 'Avoiding known triggers' },
+      { value: 'managing_stress', label: 'Managing stress actively' },
+      { value: 'treatment_plan', label: 'Following my treatment plan' },
+      { value: 'none', label: 'None of these right now' }
+    ]
+  },
+  {
+    key: 'awareness', step: 4, label: 'Question 4 of 4',
+    heading: 'Do you know what triggered this?',
+    sub: 'Understanding triggers helps you act sooner.',
+    type: 'single',
+    options: [
+      { value: 'yes', label: 'Yes', desc: 'I have a clear idea' },
+      { value: 'maybe', label: 'Maybe', desc: 'I have a suspicion' },
+      { value: 'no', label: 'No', desc: "Not sure what caused it" }
+    ]
+  }
+];
+
+function cwGetResult() {
+  const { severity, trend, behaviors, awareness } = cwState.answers;
+  const count = behaviors.filter(b => b !== 'none').length;
+  const hasNone = behaviors.includes('none');
+  if (severity === 'mild' && (trend === 'better' || trend === 'same') && count >= 2) return 'on-track';
+  if (severity === 'severe' || (severity === 'moderate' && trend === 'worse')) return 'escalating';
+  if (awareness === 'no' && (hasNone || count === 0)) return 'unclear';
+  return 'needs-adjustment';
+}
+
+const cwResults = {
+  'on-track': {
+    badge: '✓ On Track', cls: 'on-track',
+    title: "You're managing this well.",
+    body: "Your symptoms are mild and stable, and you're actively supporting your skin. That combination matters. Keep doing what you're doing and check back in a few days.",
+    steps: ['Continue your moisturizing and trigger-avoidance habits', 'Keep a brief daily log to catch early shifts', 'Check in again in 3–5 days, even if things feel fine']
+  },
+  'needs-adjustment': {
+    badge: '◐ Needs Adjustment', cls: 'needs-adjustment',
+    title: 'A few small changes could help.',
+    body: 'Symptoms are present but manageable. There may be gaps in your routine — addressing them now can prevent a bigger flare.',
+    steps: ['Review your routine for skipped steps', 'Note anything new in your environment or diet this week', 'Consider contacting your care team if symptoms persist beyond a few days']
+  },
+  'escalating': {
+    badge: '▲ Needs Attention', cls: 'escalating',
+    title: 'Your symptoms may need medical attention.',
+    body: "Based on what you've shared, things are more intense and possibly worsening. It's a good time to contact your care team rather than wait.",
+    steps: ['Contact your dermatologist — don\'t wait for your next scheduled appointment', 'Avoid new products or potential irritants', 'Document what you\'re experiencing to share with your provider']
+  },
+  'unclear': {
+    badge: '? Unclear Pattern', cls: 'unclear',
+    title: "Let's build a clearer picture.",
+    body: "Your triggers aren't clear yet, and some supportive habits may be missing. Start tracking — even small changes can reveal patterns.",
+    steps: ['Begin a symptom log: food, activities, and how your skin felt each day', 'Try introducing one habit this week, like consistent moisturizing', 'Ask your care team about trigger identification strategies']
+  }
+};
+
+function cwShowToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function cwRender() {
+  const app = document.getElementById('cw-app');
+  const prog = document.querySelector('.cw-progress-track');
+  app.innerHTML = '';
+
+  if (cwState.screen === 'entry') {
+    if (prog) prog.classList.remove('visible');
+    app.innerHTML = `
+      <div class="cw-screen">
+        <p class="cw-entry-title">Take a moment to check in with your symptoms.</p>
+        <p class="cw-entry-body">Flare-ups can change quickly. This short, 4-question reflection can help you understand where you are right now — and what to do next. It's not a diagnosis. It's a guided nudge.</p>
+        <button class="cw-btn-start" onclick="cwGo(0)">Start check-in →</button>
+      </div>`;
+    return;
+  }
+
+  if (cwState.screen === 'result') {
+    if (prog) prog.classList.remove('visible');
+    const r = cwGetResult();
+    const res = cwResults[r];
+    app.innerHTML = `
+      <div class="cw-screen">
+        <div class="cw-result-badge ${res.cls}">${res.badge}</div>
+        <div class="cw-result-title">${res.title}</div>
+        <p class="cw-result-body">${res.body}</p>
+        <p class="cw-steps-label">Recommended next steps</p>
+        <ul class="cw-steps">${res.steps.map(s => `<li>${s}</li>`).join('')}</ul>
+        <div class="cw-result-divider"></div>
+        <div class="cw-result-actions">
+          <button class="cw-btn-sm" onclick="cwSave()">⬇ Save results</button>
+          <button class="cw-btn-sm" onclick="cwEmail()">✉ Email to myself</button>
+          <button class="cw-btn-restart" onclick="cwRestart()">Check in again</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const qi = cwState.screen;
+  const q = cwQuestions[qi];
+  const pct = ((qi + 1) / 4) * 100;
+  if (prog) { prog.classList.add('visible'); prog.querySelector('.cw-progress-fill').style.width = pct + '%'; }
+
+  const currentAns = cwState.answers[q.key];
+  const hasAnswer = q.type === 'single' ? !!currentAns : cwState.answers.behaviors.length > 0;
+
+  const opts = q.options.map(o => {
+    const sel = q.type === 'single' ? currentAns === o.value : cwState.answers.behaviors.includes(o.value);
+    return `
+      <button class="cw-option ${q.type === 'multi' ? 'multi' : ''} ${sel ? 'selected' : ''}"
+        onclick="cwSelect('${q.key}','${o.value}','${q.type}')">
+        <span class="cw-dot"></span>
+        <span>
+          <strong style="font-weight:500">${o.label}</strong>
+          ${o.desc ? `<span class="cw-option-desc">${o.desc}</span>` : ''}
+        </span>
+      </button>`;
+  }).join('');
+
+  const prevLabel = qi === 0 ? '← Back to intro' : '← Back';
+  const nextLabel = qi === 3 ? 'See my results' : 'Continue →';
+
+  app.innerHTML = `
+    <div class="cw-screen">
+      <p class="cw-step-label">${q.label}</p>
+      <p class="cw-question">${q.heading}</p>
+      <p class="cw-question-sub">${q.sub}</p>
+      <div class="cw-options">${opts}</div>
+      <div class="cw-nav">
+        <button class="cw-btn-back" onclick="cwBack(${qi})">${prevLabel}</button>
+        <button class="cw-btn-next" onclick="cwNext(${qi})" ${hasAnswer ? '' : 'disabled'}>${nextLabel}</button>
+      </div>
+    </div>`;
+}
+
+function cwGo(qi) { cwState.screen = qi; cwRender(); }
+function cwBack(qi) { cwState.screen = qi === 0 ? 'entry' : qi - 1; cwRender(); }
+function cwNext(qi) { cwState.screen = qi === 3 ? 'result' : qi + 1; cwRender(); }
+function cwRestart() {
+  cwState.screen = 'entry';
+  cwState.answers = { severity: null, trend: null, behaviors: [], awareness: null };
+  cwRender();
+}
+
+function cwSelect(key, value, type) {
+  if (type === 'single') {
+    cwState.answers[key] = value;
+  } else {
+    const arr = cwState.answers.behaviors;
+    if (value === 'none') {
+      cwState.answers.behaviors = arr.includes('none') ? [] : ['none'];
+    } else {
+      const clean = arr.filter(v => v !== 'none');
+      cwState.answers.behaviors = clean.includes(value) ? clean.filter(v => v !== value) : [...clean, value];
+    }
+  }
+  cwRender();
+}
+
+function cwSave() {
+  const r = cwGetResult();
+  const res = cwResults[r];
+  const txt = `Verywell Health · Psoriasis Symptom Check-In\n${'─'.repeat(44)}\nStatus: ${res.badge}\n\n${res.title}\n\n${res.body}\n\nNext Steps:\n${res.steps.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n\nDate: ${new Date().toLocaleDateString()}\n\nThis tool is for informational purposes only and is not a substitute for medical advice.`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([txt], {type:'text/plain'}));
+  a.download = 'psoriasis-checkin-results.txt';
+  a.click();
+  cwShowToast('Results saved to your device.');
+}
+
+function cwEmail() {
+  const r = cwGetResult();
+  const res = cwResults[r];
+  const sub = encodeURIComponent('My Psoriasis Symptom Check-In Results – Verywell Health');
+  const body = encodeURIComponent(`My result: ${res.badge}\n\n${res.title}\n\n${res.body}\n\nNext steps:\n${res.steps.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n\nFrom: Verywell Health Psoriasis Symptom Check-In`);
+  window.location.href = `mailto:?subject=${sub}&body=${body}`;
+  cwShowToast('Opening your email app…');
+}
+
+// Init progress bar HTML
+document.querySelector('.checkin-body').insertAdjacentHTML('beforebegin',
+  '<div class="cw-progress-track"><div class="cw-progress-fill" style="width:25%"></div></div>');
+
+cwRender();
+</script>
+
+
+
+</body></html>
